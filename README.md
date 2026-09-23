@@ -3,22 +3,29 @@
 This repository contains extensions for:
 
 - **Gold Silver Translation:** *Douluo Dalu 4: Ultimate Fighting* (DD4)
-- **TRI-HERMES:** *Fate/strange Fake*
+- **Fan translations:** *Fate/strange Fake*
 
 ## Fate/strange Fake
 
-The *Fate/strange Fake* extension presents each volume as a separate Shosetsu
-book with its own official cover. Each book contains properly separated,
-reflowable chapters from TRI-HERMES and preserves the available volume front
-matter and inline light-novel illustrations.
+The *Fate/strange Fake* extension presents Volumes 1–9 as separate Shosetsu
+books with their own official covers. It also provides a separate Anime Extras
+book containing *Unfaked Respite* and all eleven *Midnight Whispers* stories.
+Each book has separated, reflowable chapters and retains the available front
+matter, inline light-novel illustrations, and translated profile pages.
 
 The original TRI-HERMES pages link their artwork directly from Imgur, which is
 blocked in the UK. The extension therefore reads TRI-HERMES' rendered GitHub
 source, where GitHub's image mirror serves the same full-resolution artwork.
 
-TRI-HERMES currently contains complete translations of Volumes 1–6 and only
-the opening portion of Volume 7. The Volume 7 entries are explicitly labelled
-as partial in Shosetsu.
+Volumes 1–6 continue to use the same complete TRI-HERMES/GitHub-rendered source
+and extraction path as extension version 1.0.0. Complete translations of
+Volumes 7–9 and the anime extras come from Comun's maintained Beast's Lair
+translation posts. The matching artwork for Volumes 7–9 is stored in this
+repository so Shosetsu is not dependent on image hosts.
+
+Beast's Lair uses Cloudflare. If a Volume 7–9 or Extras chapter is blocked,
+open the novel in Shosetsu's WebView once, complete the browser check, and then
+retry the chapter.
 
 ## Why DD4 uses the WordPress API
 
@@ -43,6 +50,11 @@ Shosetsu repositories need to be reachable over HTTP; it cannot use this ZIP dir
      fate-strange-fake-vol-1.jpg
      ...
      fate-strange-fake-vol-7.jpg
+     fate-strange-fake-vol-8.jpg
+     fate-strange-fake-vol-9.jpg
+     fsf-vol-7-*.jpg
+     fsf-vol-8-*.jpg
+     fsf-vol-9-*.jpg
    src/
      en/
        FateStrangeFake.lua
@@ -58,7 +70,7 @@ Shosetsu repositories need to be reachable over HTTP; it cannot use this ZIP dir
    ```
 
 6. Refresh Shosetsu's repositories/extensions list.
-7. Install **Gold Silver Translation** and/or **Fate/strange Fake (TRI-HERMES)**.
+7. Install **Gold Silver Translation** and/or **Fate/strange Fake (Fan Translations)**.
 8. Open the relevant extension and select its novel.
 
 ## Updating
@@ -75,4 +87,5 @@ When replacing an older version of an extension, update both `index.json` and it
 - Version 1.2.1 adds a second, local category check to exclude *Realms in the Firmament* completely.
 - Version 1.3.0 reads WordPress's JSON response as raw data so its embedded HTML survives, then converts Goldsilver's double line breaks into proper reader paragraphs.
 - Version 1.4.0 adds a locally hosted DD4 cover to the novel listing and details page.
+- Fate/strange Fake version 1.1.0 adds complete Volumes 7–9, their artwork and profiles, and the translated anime extras without changing the Volume 1–6 parser.
 - If Gold Silver changes its site platform or chapter-title format, the parser may need an update.

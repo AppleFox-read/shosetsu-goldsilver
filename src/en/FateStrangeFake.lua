@@ -1,14 +1,16 @@
--- {"id":94621784,"ver":"1.0.0","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
+-- {"id":94621784,"ver":"1.1.0","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
 
 local id = 94621784
-local baseURL = "https://tri-hermes.org"
+local baseURL = "https://forums.nrvnqsr.com"
+local forumThread = baseURL .. "/showthread.php/378-Fate-strange-fake-(Free-Range-Spoilers)"
 
 -- TRI-HERMES hosts the translated source on GitHub. Reading GitHub's rendered
 -- Markdown is intentional: its Camo image mirror keeps the original cover and
 -- inline illustrations available in the UK, where direct Imgur links are
 -- currently replaced with a regional-block placeholder.
 local githubVolumeBase = "https://github.com/r-grandorder/tri-hermes/blob/main/src/Novels/StrangeFake/Vol-"
-local coverBase = "https://raw.githubusercontent.com/AppleFox-read/shosetsu-goldsilver/main/res/fate-strange-fake-vol-"
+local assetBase = "https://raw.githubusercontent.com/AppleFox-read/shosetsu-goldsilver/main/res/"
+local coverBase = assetBase .. "fate-strange-fake-vol-"
 local volumeCovers = {
     coverBase .. "1.jpg",
     coverBase .. "2.jpg",
@@ -16,7 +18,10 @@ local volumeCovers = {
     coverBase .. "4.jpg",
     coverBase .. "5.jpg",
     coverBase .. "6.jpg",
-    coverBase .. "7.jpg"
+    coverBase .. "7.jpg",
+    coverBase .. "8.jpg",
+    coverBase .. "9.jpg",
+    coverBase .. "1.jpg"
 }
 
 local translators = {
@@ -26,6 +31,8 @@ local translators = {
     "OtherSideOfSky",
     "OtherSideOfSky",
     "OtherSideOfSky",
+    "Comun",
+    "Comun",
     "Comun"
 }
 
@@ -121,14 +128,107 @@ local volumes = {
         "Afterword"
     },
     {
-        "Intro: -----",
-        "Bridge chapter: Messara Escardos"
+        "Intro / Bridge: Messara Escardos",
+        "Chapter 21: Beings Shaped in Man's Image",
+        "Interlude: Audition",
+        "Chapter 22: The First and Last Breather Day",
+        "Interlude: The Warrior's Respite and the Assassin's Dash",
+        "Chapter 23: The Age of Gods and the Modern Age — Daybreak",
+        "Bridge: Beginning of the End",
+        "Afterword",
+        "Servant Profile: Thia Escardos",
+        "Servant Profile: Huwawa / Humbaba"
+    },
+    {
+        "Intro / Bridge: Puddle",
+        "Chapter 24: Be Silent, ***",
+        "Interlude: Backroom Rhapsody",
+        "Chapter 25: The Shadow Brings an End to a Journey Out of the Ravine",
+        "Interlude: Do You Have Enough Actors in Stock?",
+        "Chapter 26: The Age of Gods and the Modern Age — Maturation",
+        "Not an Interlude: A Toast to the Azure Sky's Image Reflected on a Puddle",
+        "Bridge: One Day, Amidst the Thunders"
+    },
+    {
+        "Extra: From the Fertile Lands of the Thermae",
+        "Prelude: One Roaming the Netherworld and One Returned from the Netherworld",
+        "Chapter 27: The Little Red Riding Hood of the Semina Apartments, Unraveled",
+        "Chapter 28: This World's Madness Knows No Bounds",
+        "Chapter 29: Rhapsody of the Demigods I",
+        "Chapter 30: The Little Red Riding Hood of the Semina Apartments, Sorted",
+        "Chapter 31: Rhapsody of the Demigods II",
+        "Chapter 32: Fake Journey, Unreal Gold",
+        "Bridge: Snowfield Has Vanished"
+    },
+    {
+        "Unfaked Respite",
+        "Midnight Whispers: Ayaka Sajou",
+        "Midnight Whispers: Tiné Chelc",
+        "Midnight Whispers: Jester Karture",
+        "Midnight Whispers: Orlando Reeve",
+        "Midnight Whispers: Sigma",
+        "Midnight Whispers: Halluri Vorzak",
+        "Midnight Whispers: Flat Escardos",
+        "Midnight Whispers: Silver Wolf Chimera",
+        "Midnight Whispers: Bazdilot Cordelion",
+        "Midnight Whispers: Hansa Cervantes",
+        "Midnight Whispers: Richard I"
     }
+}
+
+-- Volumes 7–9 and the anime extras were translated by Comun in the maintained
+-- Beast's Lair thread. The two profile pages are supplied as local scans from
+-- the completed Volume 7 release because their original links are off-site.
+local forumPosts = {
+    [7] = {
+        "3222241", "3227074", "3230280", "3233915", "3234546",
+        "3241086", "3242087", "3182798", "profile-thia", "profile-huwawa"
+    },
+    [8] = {
+        "3245076", "3260606", "3261271", "3277152",
+        "3278562", "3302696", "3304278", "3304689"
+    },
+    [9] = {
+        "3315454", "3315555", "3315836", "3323707", "3333411",
+        "3353239", "3362518", "3376450", "3376494"
+    },
+    [10] = {
+        "3423012", "3434977", "3444924", "3445112", "3445127", "3445258",
+        "3445277", "3445339", "3445362", "3445415", "3445507", "3445579"
+    }
+}
+
+local chapterArt = {
+    ["3222241"] = { before = { "fsf-vol-7-front-1.jpg", "fsf-vol-7-front-2.jpg" } },
+    ["3227074"] = { after = { "fsf-vol-7-illus-1.jpg", "fsf-vol-7-illus-2.jpg" } },
+    ["3241086"] = { after = { "fsf-vol-7-illus-3.jpg", "fsf-vol-7-illus-4.jpg" } },
+    ["3242087"] = { after = { "fsf-vol-7-illus-5.jpg" } },
+    ["3245076"] = {
+        before = { "fsf-vol-8-front-1.jpg", "fsf-vol-8-front-2.jpg" },
+        after = { "fsf-vol-8-illus-1.jpg" }
+    },
+    ["3277152"] = { after = { "fsf-vol-8-illus-2.jpg", "fsf-vol-8-illus-3.jpg" } },
+    ["3302696"] = {
+        after = { "fsf-vol-8-illus-4.jpg", "fsf-vol-8-illus-5.jpg", "fsf-vol-8-illus-6.jpg" }
+    },
+    ["3304278"] = { after = { "fsf-vol-8-illus-7.jpg" } },
+    ["3304689"] = { after = { "fsf-vol-8-illus-8.jpg", "fsf-vol-8-illus-9.jpg" } },
+    ["3315454"] = { before = { "fsf-vol-9-front-1.jpg", "fsf-vol-9-front-2.jpg" } },
+    ["3323707"] = { after = { "fsf-vol-9-illus-1.jpg", "fsf-vol-9-illus-2.jpg" } },
+    ["3353239"] = { after = { "fsf-vol-9-illus-3.jpg" } },
+    ["3376450"] = { after = { "fsf-vol-9-illus-4.jpg", "fsf-vol-9-illus-5.jpg" } }
+}
+
+local localPassages = {
+    ["profile-thia"] = { "Servant Profile: Thia Escardos", "fsf-vol-7-profile-thia.jpg" },
+    ["profile-huwawa"] = { "Servant Profile: Huwawa / Humbaba", "fsf-vol-7-profile-huwawa.jpg" }
 }
 
 local function shrinkURL(url)
     if not url then return "" end
-    return url:gsub("^https?://tri%-hermes%.org", "")
+    return url
+        :gsub("^https?://tri%-hermes%.org", "")
+        :gsub("^https?://forums%.nrvnqsr%.com", "")
 end
 
 local function expandURL(url)
@@ -146,11 +246,17 @@ end
 
 
 local function bookTitle(volumeNumber)
-    local title = "Fate/strange Fake, Vol. " .. tostring(volumeNumber)
-    if volumeNumber == 7 then
-        title = title .. " (Partial Translation)"
+    if volumeNumber == 10 then
+        return "Fate/strange Fake: Anime Extras"
     end
+
+    local title = "Fate/strange Fake, Vol. " .. tostring(volumeNumber)
     return title
+end
+
+
+local function forumPostLink(postID)
+    return forumThread .. "?p=" .. postID .. "&viewfull=1"
 end
 
 
@@ -159,13 +265,24 @@ local function chapterList(volumeNumber)
     local titles = volumes[volumeNumber]
 
     for segmentNumber, title in ipairs(titles) do
-        local link = volumeLink(volumeNumber)
-            .. "?segment=" .. tostring(segmentNumber)
+        local link
 
-        -- The material before the first heading contains each volume's
-        -- cover/frontispiece images and belongs with its opening section.
-        if segmentNumber == 1 then
-            link = link .. "&front=1"
+        if volumeNumber <= 6 then
+            link = volumeLink(volumeNumber)
+                .. "?segment=" .. tostring(segmentNumber)
+
+            -- The material before the first heading contains each volume's
+            -- cover/frontispiece images and belongs with its opening section.
+            if segmentNumber == 1 then
+                link = link .. "&front=1"
+            end
+        else
+            local source = forumPosts[volumeNumber][segmentNumber]
+            if source:match("^%d+$") then
+                link = forumPostLink(source)
+            else
+                link = "/FateStrangeFake/local/" .. source
+            end
         end
 
         chapters[#chapters + 1] = NovelChapter {
@@ -282,7 +399,77 @@ local function extractSegment(article, volumeNumber, segmentNumber, includeFront
 end
 
 
+local function imageHTML(fileNames)
+    local parts = {}
+    for _, fileName in ipairs(fileNames or {}) do
+        parts[#parts + 1] = '<img src="' .. assetBase .. fileName .. '" />'
+    end
+    return table.concat(parts)
+end
+
+
+local function parseForumPassage(postID)
+    local doc = GETDocument(forumPostLink(postID))
+    local post = doc:selectFirst("#post_message_" .. postID)
+
+    if not post then
+        error("Fate/strange Fake: the forum post could not be opened. Open this novel in Shosetsu's WebView once and complete the Cloudflare check, then retry.")
+    end
+
+    local headings = post:select("div.smallfont i")
+    local bodies = post:select("div.alt2 > div")
+    local parts = {}
+    local art = chapterArt[postID] or {}
+
+    parts[#parts + 1] = imageHTML(art.before)
+
+    for index = 0, bodies:size() - 1 do
+        if index < headings:size() then
+            parts[#parts + 1] = "<h2>" .. headings:get(index):outerHtml() .. "</h2>"
+        end
+
+        local bodyHTML = bodies:get(index):outerHtml()
+            :gsub('style%s*=%s*"display%s*:%s*none;?"', "")
+            :gsub("style%s*=%s*'display%s*:%s*none;?'", "")
+        parts[#parts + 1] = bodyHTML
+    end
+
+    -- Some side stories are posted directly rather than inside a spoiler box.
+    if bodies:size() == 0 then
+        local content = post:selectFirst("blockquote.postcontent.restore") or post
+        parts[#parts + 1] = content:outerHtml()
+    end
+
+    parts[#parts + 1] = imageHTML(art.after)
+
+    local passageDoc = Document('<div id="shosetsu-passage">' .. table.concat(parts) .. "</div>")
+    return passageDoc:selectFirst("#shosetsu-passage")
+end
+
+
+local function parseLocalPassage(key)
+    local entry = localPassages[key]
+    if not entry then
+        error("Fate/strange Fake: invalid local extra")
+    end
+
+    local html = '<div id="shosetsu-passage"><h2>' .. entry[1] .. "</h2>"
+        .. imageHTML({ entry[2] }) .. "</div>"
+    return Document(html):selectFirst("#shosetsu-passage")
+end
+
+
 local function parsePassage(chapterURL)
+    local postID = (chapterURL or ""):match("[?&]p=(%d+)")
+    if postID then
+        return pageOfElem(parseForumPassage(postID), true, readerCSS)
+    end
+
+    local localKey = (chapterURL or ""):match("/FateStrangeFake/local/([%w%-]+)")
+    if localKey then
+        return pageOfElem(parseLocalPassage(localKey), true, readerCSS)
+    end
+
     local volumeNumber, segmentNumber, includeFront = parseChapterAddress(chapterURL)
     local article = fetchRenderedVolume(volumeNumber)
     local passage = extractSegment(article, volumeNumber, segmentNumber, includeFront)
@@ -293,28 +480,32 @@ end
 
 local function parseNovel(novelAddress, loadChapters)
     local volumeNumber = volumeNumberFromURL(novelAddress)
-    local isPartial = volumeNumber == 7
     local description
 
-    if isPartial then
-        description = "TRI-HERMES currently contains only the opening portion of Volume 7, translated by "
-            .. translators[volumeNumber]
-            .. ". The available sections are retained here with their original formatting. The missing volume illustrations are placeholders in the source itself."
-    else
+    if volumeNumber <= 6 then
         description = "Complete English fan translation of Volume "
             .. tostring(volumeNumber)
             .. " hosted by TRI-HERMES and translated by "
             .. translators[volumeNumber]
             .. ". Available cover/frontispiece and inline illustrations are retained in their original reading positions."
+    elseif volumeNumber <= 9 then
+        description = "Complete English fan translation of Volume "
+            .. tostring(volumeNumber)
+            .. " by " .. translators[volumeNumber]
+            .. ", sourced from the maintained Beast's Lair translation index. The official cover, front matter, inline illustrations, and available profiles are retained from the completed fan release."
+    else
+        description = "English fan translations of the Fate/strange Fake anime extras: Unfaked Respite and all eleven Midnight Whispers stories, translated by Comun."
     end
 
     local info = NovelInfo {
         title = bookTitle(volumeNumber),
-        alternativeTitles = { "Fate/Strange Fake, Volume " .. tostring(volumeNumber) },
+        alternativeTitles = volumeNumber == 10
+            and { "Fate/strange Fake Anime Side Stories" }
+            or { "Fate/Strange Fake, Volume " .. tostring(volumeNumber) },
         link = volumeLink(volumeNumber),
         imageURL = volumeCovers[volumeNumber],
         language = "English",
-        status = isPartial and NovelStatus.PUBLISHING or NovelStatus.COMPLETED,
+        status = NovelStatus.COMPLETED,
         authors = { "Ryohgo Narita" },
         artists = { "Shizuki Morii" },
         genres = { "Action", "Fantasy", "Supernatural" },
@@ -347,10 +538,10 @@ end
 
 return {
     id = id,
-    name = "Fate/strange Fake (TRI-HERMES)",
+    name = "Fate/strange Fake (Fan Translations)",
     baseURL = baseURL,
     imageURL = volumeCovers[1],
-    hasCloudFlare = false,
+    hasCloudFlare = true,
     hasSearch = false,
     chapterType = ChapterType.HTML,
 

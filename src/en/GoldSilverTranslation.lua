@@ -1,4 +1,4 @@
--- {"id":94621783,"ver":"1.5.0","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
+-- {"id":94621783,"ver":"1.5.1","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
 
 local id = 94621783
 local baseURL = "https://goldsilvertranslation.wordpress.com"
@@ -226,7 +226,13 @@ local function decodeJSON(text)
 end
 
 local function fetch(url, label)
-    local response = Request(GET(url))
+    -- Identify the reader explicitly. Browser requests may receive a JS challenge.
+    local ok, request = pcall(function()
+        local h = HeadersBuilder()
+        h:add("User-Agent", "Shosetsu/GoldSilver-1.5.1")
+        return GET(url, h:build())
+    end)
+    local response = Request(ok and request or GET(url))
     local status = response:code()
     local body = response:body()
     -- Reading the body also releases the connection on error responses.
@@ -1301,8 +1307,23 @@ local function fetchChapterData()
         addChapter(rows, link, title)
     end
     -- Both paths start with the newest posts. Never merge a partial request.
-    local fresh = either(function() return loadArchive(known) end,
+    local ok, fresh = pcall(either, function() return loadArchive(known) end,
                          function() return loadAPI(known) end)
+    if not ok then
+        -- Keep the snapshot separate so that live corrections take priority.
+        local recent = [==[
+/2026/12/02/1214-space-energy-collection-system/ 1214 – Space Energy Collection System
+/2026/12/05/1215-the-shrek-seven-monsters-leader/ 1215 – The Shrek Seven Monsters’ Leader
+/2026/12/08/1216-mother-wake-up/ 1216 – Mother, Wake Up
+/2026/12/10/1217-tang-wulins-analysis/ 1217 – Tang Wulin’s Analysis
+/2026/12/13/1218-bracelet/ 1218 – Bracelet
+/2026/12/16/1220-be-mentally-prepared/ 1220 – Be Mentally Prepared
+]==]
+        fresh = {}
+        for path, title in recent:gmatch("(%S+) ([^\r\n]+)") do
+            addChapter(fresh, path, title)
+        end
+    end
     for number, row in pairs(fresh) do rows[number] = row end
     local ordered, chapters = {}, {}
     for _, row in pairs(rows) do ordered[#ordered + 1] = row end
@@ -1352,7 +1373,7 @@ local function parseNovel(_, loadChapters)
         title = "Douluo Dalu 4: Ultimate Fighting",
         imageURL = novelCoverURL,
         status = NovelStatus.PUBLISHING,
-        description = "Gold Silver Translation's English fan translation of Douluo Dalu 4. New chapters are checked against the DD4 category archive, with WordPress.com as a backup."
+        description = "Gold Silver Translation's English fan translation of Douluo Dalu 4. If both live sources fail, the saved list ends at 1220 (16 Dec 2026). Reading undownloaded chapters still requires access to WordPress."
     }
 
     if loadChapters then

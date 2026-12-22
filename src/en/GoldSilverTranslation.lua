@@ -1,4 +1,4 @@
--- {"id":94621783,"ver":"1.5.1","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
+-- {"id":94621783,"ver":"1.6.0","libVer":"1.0.0","author":"OpenAI","repo":"","dep":[]}
 
 local id = 94621783
 local baseURL = "https://goldsilvertranslation.wordpress.com"
@@ -9,6 +9,289 @@ local pageSize = 100
 
 -- Gold Silver Translation picked up DD4 from chapter 269.
 local firstGoldSilverChapter = 269
+
+-- Metadata only. Keep the original DD4 novel key and all Gold Silver paths.
+local earlyBase = "https://novelphoenix.net/douluo-dalu-4-ultimate-fighting/"
+local publisherBase = "https://www.webnovel.com/book/soul-land-iv-(douluo-dalu)-ultimate-fighting_14107168305361805/"
+local earlyIndex = [==[
+chapter-1-what-is-that.html|what-is-that_38267313136394112|What is that?
+chapter-2-cryogenic-awakening.html|cryogenic-awakening_38336158761022276|Cryogenic awakening
+chapter-3-a-distressed-star.html|a-distressed-star_38429461842020458|A distressed star?
+chapter-4-a-child-born-out-of-an-egg.html|a-child-born-out-of-an-egg_38429485716002212|A child born out of an egg
+chapter-5-this-is-just-an-ordinary-child.html|this-is-just-an-ordinary-child_38429574316479486|This is just an ordinary child?
+chapter-6-without-a-trace.html|without-a-trace_38429629345748346|Without a trace
+chapter-7-lan-xuanyu.html|lan-xuanyu_38475266846159025|Lan Xuanyu
+chapter-8-six-years-later.html|six-years-later_38499860097332695|Six years later
+chapter-9-spirit-awakening.html|spirit-awakening_38686147341253503|Spirit Awakening
+chapter-10-only-wanted-a-son.html|only-wanted-a-son_38686165057978794|Only wanted a son
+chapter-11-spirit-power-test.html|spirit-power-test_38686283169584468|Spirit Power Test
+chapter-12-mysterious-ring.html|mysterious-ring_38687123624230201|Mysterious Ring
+chapter-13-the-sudden-appearance-of-two-spirit-rings.html|the-sudden-appearance-of-two-spirit-rings_38687829357812996|The sudden appearance of two Spirit Rings
+chapter-14-lan-xiaos-confusion.html|lan-xiao's-confusion_38688293197500185|Lan Xiao's confusion
+chapter-15-ye-lingtong.html|ye-lingtong_38778045397525593|Ye Lingtong
+chapter-16-be-gentle.html|be-gentle_38778154650761049|Be gentle
+chapter-17-learn.html|learn_39632104207737594|Learn
+chapter-18-ye-lingtongs-defeat.html|ye-lingtong's-defeat_39632268775449565|Ye Lingtong's defeat
+chapter-19-final-exam.html|final-exam_39632341521460187|Final exam
+chapter-20-ineffective-spirit-skill.html|ineffective-spirit-skill_39632520299463603|Ineffective Spirit Skill
+chapter-21-ye-fengs-visit.html|ye-feng%E2%80%99s-visit_39861147565872024|Ye Feng’s visit
+chapter-22-blue-and-silver-wrap-turning-water-to-ice.html|blue-and-silver-wrap-turning-water-to-ice_39862315276883501|Blue and silver wrap, turning water to ice
+chapter-23-explosive-increase-in-appetite.html|explosive-increase-in-appetite_40185217092221258|Explosive increase in appetite
+chapter-24-spiritual-power-test.html|spiritual-power-test_40185436118766448|Spiritual power test
+chapter-25-spacecraft.html|spacecraft_40185642814073574|Spacecraft
+chapter-26-interstellar-flight.html|interstellar-flight_40185848435637671|Interstellar flight
+chapter-27-tang-les-debut.html|tang-le%E2%80%99s-debut_40185959299468709|Tang Le’s debut
+chapter-28-tang-le-and-xuanyu.html|tang-le-and-xuanyu_40186006544109557|Tang Le and Xuanyu
+chapter-29-nana-and-xuanyu.html|nana-and-xuanyu_40186029914769238|Nana and Xuanyu
+chapter-30-a-familiar-feeling.html|a-familiar-feeling_40186085212473511|A familiar feeling
+chapter-31-battle-armor-garage-kit.html|battle-armor-garage-kit_40186132977212592|Battle Armor garage kit
+chapter-32-meeting-nana-again.html|meeting-nana-again_40186179433320491|Meeting Nana again
+chapter-33-i-can-be-his-teacher.html|i-can-be-his-teacher_40186206528532846|I can be his teacher
+chapter-34-the-nine-dragons.html|the-nine-dragons_40186290548818867|The nine dragons
+chapter-35-missing.html|missing_40186353916377756|Missing
+chapter-36-a-game.html|a-game_40324693722459087|A game
+chapter-37-home-tutor.html|home-tutor_40324764069322576|Home Tutor
+chapter-38-teacher-nana.html|teacher-nana_40324791969837184|Teacher Nana
+chapter-39-danger.html|danger_40324833325671372|Danger
+chapter-40-two-types-of-energy.html|two-types-of-energy_40324874396296902|Two types of energy
+chapter-41-from-a-ring-to-a-halberd.html|from-a-ring-to-a-halberd_40324909813003618|From a ring to a halberd
+chapter-42-guide.html|guide_40325109260535853|Guide
+chapter-43-close-combat-lan-xuanyu.html|close-combat-lan-xuanyu_40325146304629126|Close combat Lan Xuanyu
+chapter-44-fighting-against-ye-lingtong-again.html|fighting-against-ye-lingtong-again_40889717088117737|Fighting against Ye Lingtong again
+chapter-45-golden-patterned-blue-silver-grass.html|-|Golden-patterned Blue Silver Grass
+chapter-46-growth.html|-|Growth
+chapter-47-golden-dragon-shocks-the-heavens.html|-|Golden Dragon Shocks the Heavens
+chapter-48-noble-les.html|-|Noble Le's “Remembrance”
+chapter-49-trampolines-and-invasion.html|-|Trampolines and Invasion
+chapter-50-fooled.html|-|Fooled
+chapter-51-king-of-eternal-darkness.html|-|King of Eternal Darkness
+chapter-52-mommy-im-a-little-scared.html|-|Mommy, I’m a little scared
+chapter-53-the-city-of-sin-succeeded.html|-|The City of Sin succeeded
+chapter-54-dont-be-afraid.html|-|Don’t be afraid
+chapter-55-should-be-the-fireworks.html|-|Should be the fireworks
+chapter-56-i-dont-want-to-leave-with-you.html|-|I don't want to leave with you?
+chapter-57-nanas-requests.html|-|Nana’s requests
+chapter-58-teacher-nana-is-gone.html|-|Teacher Nana is gone
+chapter-59-elite-junior-class.html|-|Elite junior class
+chapter-60-daddy-is-back.html|-|Daddy is back
+chapter-61-two-colonels.html|-|Two colonels
+chapter-62-teacher-she-touched-me.html|-|Teacher, she touched me
+chapter-63-the-test-begins.html|-|The test begins
+chapter-64-dong-qianqiu.html|-|Dong Qianqiu
+chapter-65-simulation-pod.html|-|Simulation pod
+chapter-66-the-first-battle.html|-|The first battle
+chapter-67-outstanding.html|-|Outstanding
+chapter-68-three-eyed-witch-ape.html|-|Three-eyed Witch Ape
+chapter-69-lan-xuanyu-in-peril.html|-|Lan Xuanyu in peril
+chapter-70-deep-coma.html|-|Deep coma
+chapter-71-sudden-departure-of-master-le.html|-|Sudden departure of Master Le
+chapter-72-tang-le-and-lan-xuanyu.html|-|Tang Le and Lan Xuanyu
+chapter-73-new-song.html|-|New song “Protect time, protect you”
+chapter-74-regain-consciousness.html|-|Regain consciousness
+chapter-75-concert-tickets.html|-|Concert tickets
+chapter-76-where-is-she-now.html|-|Where is she now
+chapter-77-perform-with-me.html|-|Perform with me
+chapter-78-sir-i-like-you.html|-|Sir, I like you
+chapter-79-dormitory-333.html|-|Dormitory 333
+chapter-80-enrollment.html|-|Enrollment
+chapter-81-liu-feng.html|-|Liu Feng
+chapter-82-flaming-bird.html|-|Flaming Bird
+chapter-83-gate-of-summoning.html|-|Gate of Summoning
+chapter-84-secondary-profession.html|-|Secondary profession
+chapter-85-top-in-spiritual-power-qian-lei.html|-|Top in Spiritual Power, Qian Lei
+chapter-86-soul-world.html|-|Soul World
+chapter-87-soul-world-training-grounds.html|-|Soul World Training grounds
+chapter-88-unreliable-teammates.html|-|Unreliable teammates
+chapter-89-silver-patterned-blue-silver-grass-assist-summoning.html|-|Silver-patterned Blue Silver Grass’ assist summoning
+chapter-90-the-summoned-beauty.html|-|The summoned beauty
+chapter-91-golden-dragon-soar.html|-|Golden Dragon Soar
+chapter-92-nanas-guess.html|-|Nana's guess
+chapter-93-nanas-voice.html|-|Nana’s voice
+chapter-94-testing-the-gate-of-summoning.html|-|Testing the Gate of summoning
+chapter-95-enhancement.html|-|Enhancement
+chapter-96-the-demons-lesson.html|-|The demon’s lesson
+chapter-97-early-class-dismissal.html|-|Early class dismissal
+chapter-98-combat-power-test.html|-|Combat power test
+chapter-99-rainbow.html|-|Rainbow
+chapter-100-the-possibility-of-the-self-spirit-fusion-technique.html|-|The possibility of the Self Spirit Fusion technique
+chapter-101-first-test.html|-|First test
+chapter-102-the-team-with-the-most-plus-signs.html|-|The team with the most plus signs
+chapter-103-the-maze.html|-|The Maze
+chapter-104-skiving.html|-|Skiving
+chapter-105-vice-president.html|-|Vice President
+chapter-106-golden-lion-roar.html|-|Golden Lion Roar
+chapter-107-dragon-roar.html|-|Dragon Roar
+chapter-108-a-sense-of-familiarity.html|-|A sense of familiarity
+chapter-109-accept-a-disciple.html|-|Accept a disciple
+chapter-110-space-warship.html|-|Space Warship
+chapter-111-finished-all-the-food.html|-|Finished all the food...
+chapter-112-ji-hongbins-worries.html|-|Ji Hongbin's worries
+chapter-113-improvement.html|-|Improvement
+chapter-114-the-second-test.html|-|The second test
+chapter-115-middle-phase-of-the-spirit-connection-realm.html|-|Middle phase of the Spirit Connection realm
+chapter-116-arena.html|-|Arena
+chapter-117-crocodile-dragon.html|-|Crocodile Dragon
+chapter-118-battling-once-again.html|-|Battling Once Again
+chapter-119-terrifying-emerald-demon-bird.html|-|Terrifying Emerald Demon Bird
+chapter-120-successive-victories.html|-|Successive Victories
+chapter-121-admitting-defeat.html|-|Admitting Defeat
+chapter-122-try-putting-some-pressure.html|-|Try Putting Some Pressure
+chapter-123-self-martial-soul-fusion-technique.html|-|Self Martial Soul Fusion technique?
+chapter-124-the-problem-of-soul-power.html|-|The Problem of Soul Power
+chapter-125-ji-hongbins-worry.html|-|Ji Hongbin’s worry
+chapter-126-young-noble-le-wishes-to-head-to-heaven-dou-planet.html|-|Young Noble Le wishes to head to Heaven Dou Planet
+chapter-127-on-the-same-boat.html|-|On The Same Boat
+chapter-128-space-pirates.html|-|Space pirates?
+chapter-129-newborn-calves-are-not-afraid-of-tigers.html|-|Newborn calves are not afraid of tigers
+chapter-130-the-beginning-of-the-space-battle.html|-|The beginning of the space battle
+chapter-131-space-hunting-net.html|-|Space hunting net
+chapter-132-destroyed-a-spaceship-with-bare-hands.html|-|Destroyed a spaceship with bare hands
+chapter-133-lan-xuanyus-turmoil.html|-|Lan Xuanyu's Turmoil
+chapter-134-crossed-paths.html|-|Crossed paths
+chapter-135-lips-brushed-against-each-other.html|-|Lips brushed against each other
+chapter-136-how-sweet.html|-|How sweet!
+chapter-137-chasing-to-kill.html|-|Chasing to kill
+chapter-138-i-wont-hit-your-face.html|-|I won't hit your face
+chapter-139-dong-qianqiu-enrolling-into-shrek-academy.html|-|Dong Qianqiu enrolling into Shrek Academy
+chapter-140-nanas-suggestion.html|-|Nana's suggestion
+chapter-141-breakthrough.html|-|Breakthrough
+chapter-142-second-soul-ring-evolve.html|-|Second Soul Ring! Evolve!
+chapter-143-fire-element.html|-|Fire element?
+chapter-144-the-dao-of-water-and-fire.html|-|The Dao of Water and Fire
+chapter-145-returning-back-to-heaven-luo.html|-|Returning back to Heaven Luo
+chapter-146-nanas-gift.html|-|Nana’s gift
+chapter-147-ji-hongbins-excitement.html|-|Ji Hongbin’s excitement
+chapter-148-the-teachers-dispute.html|-|The teachers’ dispute
+chapter-149-change-of-attitude.html|-|Change of attitude
+chapter-150-preliminary-test.html|-|Preliminary test
+chapter-151-chen-yileis-curiosity.html|-|Chen Yilei's curiosity
+chapter-152-encouragement-before-the-qualifier.html|-|Encouragement before the qualifier
+chapter-153-ling-yiyis-words.html|-|Ling Yiyi’s words
+chapter-154-start-of-the-qualifiers.html|-|Start of the qualifiers
+chapter-155-ground-fire-scarlet-dragon.html|-|Ground Fire Scarlet Dragon
+chapter-156-immensely-pressurizing-qualifier.html|-|Immensely pressurizing qualifier
+chapter-157-pincered.html|-|Pincered
+chapter-158-white-dragon-return.html|-|White Dragon Return
+chapter-159-second-phase-of-qualifiers.html|-|Second phase of qualifiers
+chapter-160-opportunity.html|-|Opportunity!
+chapter-161-counter-killing.html|-|Counter killing!
+chapter-162-summon-in-advance.html|-|Summon in advance?
+chapter-163-this-is-a-test-as-well.html|-|This is a test as well!
+chapter-164-qian-leis-choice.html|-|Qian Lei's choice
+chapter-165-lu-qianxuns-act-of-goodwill.html|-|Lu Qianxun's act of goodwill
+chapter-166-unity-of-heaven-and-man-deep-meditation.html|-|Unity of Heaven and Man, deep meditation
+chapter-167-champion.html|-|Champion!
+chapter-168-breakthrough-to-the-spirit-sea-realm.html|-|Breakthrough to the Spirit Sea realm?
+chapter-169-yin-tianfans-story.html|-|Yin Tianfan’s story
+chapter-170-just-a-routine.html|-|Just a routine
+chapter-171-drawing-the-reward-from-the-lucky-wheel.html|-|Drawing the reward from the lucky wheel
+chapter-172-prize.html|-|Prize
+chapter-173-soul-bone-fusion.html|-|Soul Bone Fusion
+chapter-174-start-of-the-next-round.html|-|Start of the next round
+chapter-175-go-deeper.html|-|Go deeper
+chapter-176-be-harder-on-yourself.html|-|Be harder on yourself
+chapter-177-1000-year-purple-zoysia.html|-|1,000-year Purple Zoysia
+chapter-178-collaborate.html|-|Collaborate
+chapter-179-initial-alliance.html|-|Initial alliance
+chapter-180-golden-silk-apes-enemies.html|-|Golden Silk Ape’s enemies
+chapter-181-gold-eyed-leopard-skull-soul-bone.html|-|Gold-eyed Leopard Skull Soul Bone
+chapter-182-what-if-i-feel-like-crying.html|-|What if I feel like crying?
+chapter-183-ling-tian-academys-group-of-three.html|-|Ling Tian Academy’s group of three
+chapter-184-fight.html|-|Fight
+chapter-185-holy-god-possession.html|-|Holy God Possession
+chapter-186-betrayed.html|-|Betrayed
+chapter-187-lan-xuanyus-choice.html|-|Lan Xuanyu’s choice!
+chapter-188-plan.html|-|Plan
+chapter-189-bing-tianliang.html|-|Bing Tianliang
+chapter-190-four-rings.html|-|Four rings
+chapter-191-button-bomb.html|-|Button Bomb
+chapter-192-absolute-strength.html|-|Absolute strength
+chapter-193-that-great-blue-halberd.html|-|That great blue halberd
+chapter-194-three-conditions.html|-|Three conditions
+chapter-195-lightning-god-puppet.html|-|Lightning God Puppet
+chapter-196-mo-sword.html|-|Mo Sword
+chapter-197-direct-confrontation.html|-|Direct confrontation
+chapter-198-curtain-call.html|-|Curtain call
+chapter-199-unreasonable.html|-|Unreasonable
+chapter-200-first-place.html|-|First place
+chapter-201-survive-for-24-hours.html|-|Survive for 24 hours?
+chapter-202-rescue.html|-|Rescue
+chapter-203-deep-blue-gaze.html|-|Deep Blue Gaze
+chapter-204-good-and-evil-centaur.html|-|Good and Evil Centaur
+chapter-205-to-meet-at-shrek-academy.html|-|To meet at Shrek Academy
+chapter-206-teacher-jis-strength.html|-|Teacher Ji’s strength
+chapter-207-growth-from-pressure.html|-|Growth from pressure
+chapter-208-spirit-ascension-platform.html|-|Spirit Ascension Platform
+chapter-209-cooperate.html|-|Cooperate
+chapter-210-stupid-big-knife.html|-|Stupid Big Knife
+chapter-211-obey-his-commands.html|-|Obey his commands
+chapter-212-powerful-amplification.html|-|Powerful amplification
+chapter-213-a-complete-team.html|-|A complete team
+chapter-214-constantly-thinking-of-you-as-long-as-there-are-good-things.html|-|Constantly thinking of you as long as there are good things
+chapter-215-somethings-wrong.html|-|Something's wrong
+chapter-216-10000-year.html|-|10,000-year?
+chapter-217-a-bitter-struggle.html|-|A bitter struggle
+chapter-218-killing-the-10000-year-tree-demon.html|-|Killing the 10,000-year Tree Demon
+chapter-219-enough.html|-|Enough
+chapter-220-little-gold-monkey.html|-|Little gold monkey
+chapter-221-spirit-soul.html|-|Spirit Soul
+chapter-222.html|-|Mother Planet, here I come
+chapter-223-child-of-a-great-beast.html|-|Child of a great beast
+chapter-224-strange-changes-of-the-large-tree.html|-|Strange Changes of the large tree
+chapter-225-work-hard-together.html|-|Work hard together
+chapter-226-shrek-city.html|-|Shrek City
+chapter-227-passing-tang-sect.html|-|Passing Tang Sect
+chapter-228-cultivate-young-man.html|-|Cultivate, young man
+chapter-229-reappearance-of-the-rainbow-evolution-of-bloodline.html|-|Reappearance of the rainbow, evolution of bloodline
+chapter-230-scales.html|-|Scales
+chapter-231-good-mutation.html|-|Good mutation
+chapter-232-rank-23.html|-|Rank 23
+chapter-233-what-on-earth.html|-|What on earth
+chapter-234-eternal-trees-evolution.html|-|Eternal Tree's evolution
+chapter-235-unusual-blood.html|-|Unusual blood
+chapter-236-completion-of-the-physical-examination.html|-|Completion of the physical examination
+chapter-237-lan-mengqin.html|-|Lan Mengqin
+chapter-238-team-of-two.html|-|Team of two
+chapter-239-half-of-you-will-be-eliminated-today.html|-|Half of you will be eliminated today
+chapter-240-encountering-powerful-enemies.html|-|Encountering powerful enemies
+chapter-241-goodbye-youre-not-working-properly.html|-|Goodbye, you’re not working properly
+chapter-242-i-didnt-do-anything.html|-|I didn’t do anything
+chapter-243-the-strong-lan-mengqin.html|-|The strong Lan Mengqin
+chapter-244-a-candidate-with-five-rings.html|-|A candidate with five rings
+chapter-245-spirit-attention.html|-|Spirit Attention
+chapter-246-focus-your-attention-lan-xuanyu.html|-|Focus your attention, Lan Xuanyu
+chapter-247-shreks-emblem.html|-|Shrek's Emblem
+chapter-248-test.html|-|Test
+chapter-249-creating-the-martial-soul-fusion-technique.html|-|Creating the Martial Soul Fusion technique
+chapter-250-choosing-a-module.html|-|Choosing a module
+chapter-251-space-center.html|-|Space Center
+chapter-252-lan-xuanyus-test.html|-|Lan Xuanyu's test
+chapter-253-irresponsible-wingman.html|-|Irresponsible wingman
+chapter-254-strong-kill.html|-|Strong kill
+chapter-255-i-am-the-wingman.html|-|I am the "wingman"
+chapter-256-blood-soaked-liu-feng.html|-|Blood-soaked Liu Feng
+chapter-257-petal.html|-|Petal
+chapter-258-i-like-this-kid.html|-|I like this kid
+chapter-259-the-comprehensive-exam-is-testing-what.html|-|The comprehensive exam is testing what?
+chapter-260-greenish-gold-color.html|-|Greenish-gold color
+chapter-261-dont-let-me-see-you-again.html|-|Don't let me see you again
+chapter-262-move-out.html|-|Move out
+chapter-263-takeoff.html|-|Takeoff
+chapter-264-battlefield.html|-|Battlefield
+chapter-265-the-test-begins.html|-|The test begins
+chapter-266-moving-in-the-opposite-direction.html|-|Moving in the opposite direction
+chapter-267-follow.html|-|Follow
+chapter-268-the-valiant-yuenen-huihui.html|-|The valiant Yuenen Huihui
+]==]
+local earlyByLink, earlyRows = {}, {}
+for filename, official, title in earlyIndex:gmatch("([^|\r\n]+)|([^|\r\n]+)|([^\r\n]+)") do
+    local n = tonumber(filename:match("^chapter%-(%d+)"))
+    local alternate = earlyBase .. filename
+    local link = official == "-" and alternate or publisherBase .. official
+    local row = { number=n, link=link, alternate=alternate, title=tostring(n) .. " – " .. title }
+    earlyRows[n] = row
+    earlyByLink[link] = row
+end
 
 local function shrinkURL(url)
     if not url then return "" end
@@ -229,7 +512,7 @@ local function fetch(url, label)
     -- Identify the reader explicitly. Browser requests may receive a JS challenge.
     local ok, request = pcall(function()
         local h = HeadersBuilder()
-        h:add("User-Agent", "Shosetsu/GoldSilver-1.5.1")
+        h:add("User-Agent", "Shosetsu/GoldSilver-1.6.0")
         return GET(url, h:build())
     end)
     local response = Request(ok and request or GET(url))
@@ -1318,6 +1601,8 @@ local function fetchChapterData()
 /2026/12/10/1217-tang-wulins-analysis/ 1217 – Tang Wulin’s Analysis
 /2026/12/13/1218-bracelet/ 1218 – Bracelet
 /2026/12/16/1220-be-mentally-prepared/ 1220 – Be Mentally Prepared
+/2026/12/19/1221-pressure-makes-diamonds/ 1221 – Pressure Makes Diamonds
+/2026/12/22/1222-sea-gods-fate-on-sea-god-lake/ 1222 – Sea God’s Fate on Sea God Lake
 ]==]
         fresh = {}
         for path, title in recent:gmatch("(%S+) ([^\r\n]+)") do
@@ -1325,12 +1610,13 @@ local function fetchChapterData()
         end
     end
     for number, row in pairs(fresh) do rows[number] = row end
+    for n, row in ipairs(earlyRows) do rows[n] = row end
     local ordered, chapters = {}, {}
     for _, row in pairs(rows) do ordered[#ordered + 1] = row end
     table.sort(ordered, function(a, b) return a.number < b.number end)
     for _, row in ipairs(ordered) do
         local item = NovelChapter { order = row.number, title = row.title, link = row.link }
-        item:setRelease(row.release)
+        if row.release then item:setRelease(row.release) end
         chapters[#chapters + 1] = item
     end
     return AsList(chapters)
@@ -1352,7 +1638,57 @@ local function renderChapter(html)
     return pageOfElem(content)
 end
 
+local function readOpening(row)
+    local function alternate()
+        local doc = Document(fetch(row.alternate, "NovelPhoenix " .. row.number))
+        local heading = doc:selectFirst("h1.chapter")
+        local body = doc:selectFirst("#chapter-content")
+        if not body or not heading or tonumber(heading:text():match("^Chapter%s+(%d+)")) ~= row.number then
+            error("NovelPhoenix: wrong or missing chapter " .. row.number, 0)
+        end
+        local raw = body:html()
+        -- Two pages append the next instalment after the voting/comments widget.
+        if row.number == 19 then
+            raw = raw:gsub("COMMENT FIRST%s*Rate this chapter.*$", "")
+            raw = raw:gsub("<p>%s*Qiu Yuxin shifted in slight discomfort.*$", "")
+        elseif row.number == 223 then
+            raw = raw:gsub("<ul>.*$", ""):gsub("<i>1</i>", "")
+            raw = raw:gsub("<p>%s*Instead of disturbing Lan Xuanyu.*$", "")
+        elseif row.number == 122 then
+            raw = raw:gsub("Yun Tianfan", "Yin Tianfan")
+        end
+        raw = raw:gsub("Please visit on our ReadNovelFull%.com", "")
+                 :gsub("Read more new novels on ReadNovelFull%.com", "")
+        -- The site sometimes leaves a paragraph as a bare text node after an ad.
+        raw = raw:gsub("</p>(.-)<p>", function(mid)
+            if mid:find("%S") then return "</p><p>" .. mid .. "</p><p>" end
+            return "</p><p>"
+        end)
+        if #raw < 3000 or raw:find("Vote with Power Stone", 1, true) then
+            error("NovelPhoenix: incomplete chapter " .. row.number, 0)
+        end
+        return renderChapter(raw)
+    end
+    if row.link == row.alternate then return alternate() end
+    return either(function()
+        local id = row.link:match("_(%d+)$")
+        local doc = Document(fetch(row.link, "WebNovel " .. row.number))
+        local block = doc:selectFirst("div#content-" .. id .. ", div.cha-words._font_" .. id)
+        if not block or #block:text() < 3000 or doc:selectFirst(".cha-content._lock, div[class*=styles_locked_content]") then
+            error("WebNovel: full chapter unavailable", 0)
+        end
+        local parts = {}
+        local paragraphs = block:select("p")
+        for i = 0, paragraphs:size() - 1 do
+            parts[#parts + 1] = paragraphs:get(i):outerHtml()
+        end
+        return renderChapter(table.concat(parts))
+    end, alternate)
+end
+
 local function parsePassage(chapterURL)
+    local early = earlyByLink[((chapterURL or ""):gsub("[?#].*$", ""):gsub("/+$", ""))]
+    if early then return readOpening(early) end
     local path = shrinkURL(chapterURL):gsub("[?#].*$", ""):gsub("/+$", "")
     if path:sub(1, 1) ~= "/" then path = "/" .. path end
     local slug = path:match("^/%d%d%d%d/%d%d/%d%d/([^/]+)$")
@@ -1373,7 +1709,7 @@ local function parseNovel(_, loadChapters)
         title = "Douluo Dalu 4: Ultimate Fighting",
         imageURL = novelCoverURL,
         status = NovelStatus.PUBLISHING,
-        description = "Gold Silver Translation's English fan translation of Douluo Dalu 4. If both live sources fail, the saved list ends at 1220 (16 Dec 2026). Reading undownloaded chapters still requires access to WordPress."
+        description = "Chapters 1–44 use WebNovel with a NovelPhoenix backup. Chapters 45–268 use NovelPhoenix. Gold Silver Translation continues from 269. If WordPress is unavailable, the saved list runs through 1222 (22 Dec 2026), excluding 1219. Chapter text requires a connection unless downloaded."
     }
 
     if loadChapters then

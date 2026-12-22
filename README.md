@@ -27,13 +27,27 @@ Beast's Lair uses Cloudflare. If a Volume 7–9 or Extras chapter is blocked,
 open the novel in Shosetsu's WebView once, complete the browser check, and then
 retry the chapter.
 
-## Why DD4 uses the WordPress API
+## Douluo Dalu 4
 
-Gold Silver Translation's visible `Douluo Dalu 4 – Chapter List` page is stale and stops in the 300s. The extension therefore reads the site's public WordPress.com posts API, requests only posts in the site's `Douluo Dalu 4` category, and builds the chapter list dynamically. New chapters should appear when Shosetsu refreshes the novel.
+Version 1.6.0 adds the opening chapters to the existing novel. Refresh it after
+updating the extension. Previously read chapters keep their URLs and numbers.
 
-Chapter bodies are also loaded from the WordPress API. This avoids depending on theme-specific page markup that may differ between browsers and Shosetsu.
+| Chapters | Reading source |
+| --- | --- |
+| 1–44 | [WebNovel](https://www.webnovel.com/book/14107168305361805/catalog) with a NovelPhoenix fallback |
+| 45–268 | [NovelPhoenix](https://novelphoenix.net/douluo-dalu-4-ultimate-fighting.html) |
+| 269 onwards | [Gold Silver Translation](https://goldsilvertranslation.wordpress.com/category/douluo-dalu-4/) with the WordPress API as backup |
 
-The extension is self-contained and does **not** require a separate Lua library repository.
+The early chapter titles follow WebNovel. The spelling of some names changes at
+269, including Yuenen Huihui becoming Yuanen Huihui. The reader trims overlapping
+text at 19 and 223 and removes two embedded site notices. Only links and titles
+are bundled. Chapters load from the listed sites when opened.
+
+If both WordPress requests fail, the saved list goes up to 1222 as of 22 December
+2026. Gold Silver skips 1219 in its public index. The extension keeps that gap
+and checks for a later correction on refresh. For WordPress 403 errors try
+**Settings → Advanced → Enable shosetsu user agent**, then restart Shosetsu.
+This setting affects all extensions.
 
 ## Easiest installation: host this folder on GitHub
 
@@ -75,14 +89,12 @@ Shosetsu repositories need to be reachable over HTTP; it cannot use this ZIP dir
 
 ## Updating
 
-You should not need to edit the extension as new DD4 chapters are posted. The chapter list is generated from the live WordPress.com API each time Shosetsu refreshes the novel.
+You should not need to edit the extension as new DD4 chapters are posted. Shosetsu checks the DD4 category archive for new posts each time the novel refreshes.
 
 When replacing an older version of an extension, update both `index.json` and its corresponding file in `src/en/`, then refresh the repository and update/reinstall the extension in Shosetsu.
 
 ## Notes
 
-- Gold Silver's translation begins at chapter **269**, so earlier chapters are intentionally excluded.
-- The site currently contains well over 900 translated chapter posts. The extension paginates the API in batches of 100 and stops when WordPress returns the final short page.
 - Version 1.1.0 fixes chapter-body loading in Shosetsu.
 - Version 1.2.1 adds a second, local category check to exclude *Realms in the Firmament* completely.
 - Version 1.3.0 reads WordPress's JSON response as raw data so its embedded HTML survives, then converts Goldsilver's double line breaks into proper reader paragraphs.
